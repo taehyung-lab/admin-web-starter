@@ -19,10 +19,10 @@
 | 검사 | TypeScript 5.9, ESLint 10(typescript-eslint, react-hooks), Vitest 4 + Testing Library + jsdom, msw 2 |
 | 실행 | Node 24, pnpm 10.33 |
 
-두 키트가 이 저장소에 들어와 있다. 설치·고정·갱신·기존 프로젝트에 넣는 방법은 각 키트 README가 정본이다.
+웹 개발 키트는 저장소에 포함하고 작업 절차는 전역 설치로 공유한다. 설치·고정·갱신·기존 프로젝트에 넣는 방법은 각 키트 README가 정본이다.
 
 - **[web-kit](https://github.com/taehyung-lab/web-kit)**: 이 스택의 공통 동작 코드와 사용 스킬. `vendor/`의 release tarball과 `package.json`의 `file:` 의존, `.agents/skills/web-kit-*`로 보인다.
-- **[agent-workflow-kit](https://github.com/taehyung-lab/agent-workflow-kit)**: 에이전트가 일하는 방법. `AGENTS.md`의 키트 표시 영역, `CLAUDE.md`, `.agents/skills/wf-*`로 보이며, 이 저장소에서 고치지 않는다.
+- **[agent-workflow-kit](https://github.com/taehyung-lab/agent-workflow-kit)**: 에이전트가 일하는 방법. 개발자별로 전역에 한 번 설치한다. 프로젝트 규칙은 `AGENTS.md`에서 확인한다.
 
 새 프로젝트는 이 저장소의 GitHub "Use this template"로 시작한다. `pnpm install` 뒤 `pnpm check`로 확인하고, `AGENTS.md`의 프로젝트 지도를 이 저장소 사실로 채운다(모르는 것은 `미확인`).
 
@@ -71,7 +71,7 @@ src/
   test/                      테스트 준비·앱 렌더 도우미
 docs/product/                제품 정책 문서 자리(비어 있음)
 vendor/                      web-kit release tarball
-.agents/skills/              wf-*(작업 기준) + web-kit-*(node_modules로 가는 링크)
+.agents/skills/              web-kit-*(node_modules로 가는 링크)
 ```
 
 `src/shared`는 `app`·`features`·`api`·`routes`를 import하지 않는다(ESLint로 검사). `features`는 `routes`를 모른다.
@@ -100,7 +100,7 @@ vendor/                      web-kit release tarball
 
 ## 화면 추가하기
 
-근거를 찾는 순서와 필요한 단계는 `AGENTS.md`의 키트 영역과 프로젝트 지도가 정한다. `src/features/products/`의 `api/` · `model/` · `screens/`가 화면 연결 예시다.
+근거를 찾는 순서와 필요한 단계는 전역 작업 기준과 `AGENTS.md`의 프로젝트 지도가 정한다. `src/features/products/`의 `api/` · `model/` · `screens/`가 화면 연결 예시다.
 
 ## 실제 API 연결하기
 
